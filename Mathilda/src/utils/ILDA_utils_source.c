@@ -8,6 +8,7 @@
 ILDA_FUN_DECL ILDA_BASE_TYPE ILDA_SIMPLE_FUNCTION(ILDA_random)(ILDA_BASE_TYPE a, ILDA_BASE_TYPE b)
 {
 	ILDA_ASSERT(a < b && b <= RAND_MAX, "Random required a < b && b < RAND_MAX")
+	srand( time( NULL ) );
 #ifdef ILDA_BASE_INT
 	return rand() % (b - a + 1) + a;
 #elif defined(ILDA_BASE_FLOAT)
